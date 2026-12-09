@@ -80,6 +80,22 @@ app.get("/events/:slug", (req, res, next) => {
   res.status(200).json(event);
 });
 
+const LAST_COMMENT_ID = 6;
+
+app.delete("/comments/:id", (req, res, next) => {
+  if (Number(req.params.id) <= LAST_COMMENT_ID) {
+    sendError(
+      res,
+      403,
+      "FORBIDDEN",
+      "The original comments can't be deleted.",
+    );
+    return;
+  }
+
+  next();
+});
+
 app.use(jsonServer.bodyParser);
 app.use(validationMiddleware);
 app.use((req, res, next) => {
